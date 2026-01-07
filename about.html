@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us – Stackly</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* MODERN NAVIGATION STYLES */
+        .header-modern {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 70px;
+        }
+
+        .container-wide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-modern {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            padding: 0 2rem;
+        }
+
+        .nav-logo-modern {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-modern {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-menu-modern {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2rem;
+        }
+
+        .nav-item-modern {
+            position: relative;
+        }
+
+        .nav-link-modern {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link-modern:hover {
+            color: #007bff;
+        }
+
+        .dropdown-arrow {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .has-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu-modern {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 0.5rem 0;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .has-dropdown:hover .dropdown-menu-modern {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-link-modern {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-link-modern:hover {
+            background-color: #f8f9fa;
+            color: #007bff;
+        }
+
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .auth-separator {
+            color: #ccc;
+            font-weight: 300;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .nav-menu-modern {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1rem;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                gap: 0;
+            }
+
+            .nav-menu-modern.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-item-modern {
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .nav-item-modern:last-child {
+                border-bottom: none;
+            }
+
+            .nav-link-modern {
+                padding: 1rem 0;
+                justify-content: space-between;
+            }
+
+            .dropdown-menu-modern {
+                position: static;
+                box-shadow: none;
+                background: #f8f9fa;
+                margin-top: 0;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+            }
+
+            .has-dropdown.active .dropdown-menu-modern {
+                display: block;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .mobile-menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+
+            .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+        }
+
+        /* Adjust content for fixed header */
+        body {
+            padding-top: 70px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- MODERN NAVBAR -->
+<header class="header-modern">
+    <div class="container-wide">
+        <nav class="nav-modern">
+            <div class="nav-logo-modern">
+                <a href="index.html">
+                    <img src="image/logo-removebg-preview.webp" alt="STACKLY" class="logo-modern">
+                </a>
+            </div>
+            
+            <ul class="nav-menu-modern" id="navMenuModern">
+                <li class="nav-item-modern has-dropdown">
+                    <a href="index.html" class="nav-link-modern">Home <span class="dropdown-arrow">▾</span></a>
+                    <div class="dropdown-menu-modern">
+                        <a href="home2.html" class="dropdown-link-modern">Home page 2</a>
+                    </div>
+                </li>
+                <li class="nav-item-modern">
+                    <a href="about.html" class="nav-link-modern">About Us</a>
+                </li>
+                <li class="nav-item-modern">
+                    <a href="services.html" class="nav-link-modern">Services</a>
+                </li>
+                <li class="nav-item-modern">
+                    <a href="career.html" class="nav-link-modern">Career</a>
+                </li>
+                <li class="nav-item-modern">
+                    <a href="hr-employers.html" class="nav-link-modern">HR Employers</a>
+                </li>
+                <li class="nav-item-modern">
+                    <a href="contact.html" class="nav-link-modern">Contact Us</a>
+                </li>
+                <li class="nav-item-modern">
+                    <a href="dashboard.html" class="nav-link-modern">Dashboard</a>
+                </li>
+                <li class="nav-item-modern auth-links">
+                    <a href="login.html" class="nav-link-modern">Login</a>
+                    <span class="auth-separator">/</span>
+                    <a href="signup.html" class="nav-link-modern">Signup</a>
+                </li>
+            </ul>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="about-hero">
+    <div style="display:flex;align-items:center;gap:40px;justify-content:space-between;">
+        <div class="about-text" style="flex:1;">
+            <h1>Empowering <span class="highlight">Businesses</span> with Innovative Solutions</h1>
+            <p style="margin-top:12px;color:#555;font-size:18px;">
+                We design, build, and run modern technology platforms that unlock growth and operational excellence.
+            </p>
+            <div class="stats" style="display:flex;gap:40px;margin-top:24px;">
+                <div><div style="font-size:40px;font-weight:800;color:#00c06d;">500+</div><div>Employees</div></div>
+                <div><div style="font-size:40px;font-weight:800;color:#00c06d;">14+</div><div>Years</div></div>
+                <div><div style="font-size:40px;font-weight:800;color:#00c06d;">02</div><div>Locations</div></div>
+            </div>
+        </div>
+        <div style="flex:1;display:flex;justify-content:center;">
+            <img src="image/aboutusbanner.webp" alt="About banner" style="max-width:520px;width:100%;"/>
+        </div>
+    </div>
+    <button id="pageDown" class="page-down-btn" aria-label="Scroll down">↓</button>
+</section>
+
+<section class="about-content">
+    <h2>Our Mission</h2>
+    <p>
+        Our mission is to empower organizations with advanced digital solutions
+        that accelerate growth, streamline operations, and enhance customer
+        experience across all touchpoints. We believe in creating meaningful
+        technology that delivers long-term value.
+    </p>
+
+    <ul style="margin-top:10px; line-height:1.8; color:#444;">
+        <li>✔ Deliver scalable, secure, future-ready digital platforms.</li>
+        <li>✔ Help businesses innovate faster with cutting-edge technology.</li>
+        <li>✔ Build reliable and user-centric solutions for global industries.</li>
+    </ul>
+
+    <h2 style="margin-top:40px;">Our Vision</h2>
+    <p>
+        Our vision is to become a global leader in digital transformation
+        through innovation, integrity, and excellence—turning complex challenges
+        into powerful opportunities for businesses worldwide.
+    </p>
+
+    <ul style="margin-top:10px; line-height:1.8; color:#444;">
+        <li>✔ Lead the future of digital innovation globally.</li>
+        <li>✔ Create an ecosystem that blends creativity, technology, and strategy.</li>
+        <li>✔ Build a sustainable future through smart, intelligent tech solutions.</li>
+    </ul>
+</section>
+
+
+   
+<!-- Who We Are (centered title, two-column with medium image) -->
+<section id="who-we-are" class="page about-block bg-light">
+    <h1 class="section-title">Who We Are</h1>
+    <div class="who-grid">
+        <div class="who-text">
+            <p>
+                Indigenous in culture and global in character, Stackly aspires to grow to serve the needs of an ever-changing society.
+                We embrace empathy, humility, and collaboration while building world-class experts in advanced technologies.
+            </p>
+            <p>
+                Based on core values, we built a client-focused, performance-driven, innovation-centric, and employee-oriented organization.
+                We aim to be the “Partner of Choice” for clients and “Employer of Choice” for employees.
+            </p>
+        </div>
+        <div class="who-media">
+            <img src="image/team.webp" alt="Our team" class="who-image" />
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission Banner -->
+<section class="vision-mission" style="background:#4338ca;color:#fff;padding:60px 24px;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;gap:30px;">
+        <h2>Vision & Mission</h2>
+        <div>
+            <h3 style="margin-bottom:8px;">Vision</h3>
+            <p>We aspire to be the Digital Infrastructure Center of Excellence for the world.</p>
+        </div>
+        <div>
+            <h3 style="margin-bottom:8px;">Mission</h3>
+            <ul style="line-height:1.9;">
+                <li>Aggregate leading digital technologies to produce cutting-edge digitization of infrastructure.</li>
+                <li>Improve quality of life for citizens worldwide.</li>
+                <li>Power infrastructure innovation around the world with our solutions and talent.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Our Values -->
+<section class="page about-block bg-tint">
+    <h1 class="section-title">Our Values</h1>
+
+    <div class="values-grid-new">
+
+        <div class="value-card-new">
+            <img src="image/teamwork.webp" alt="Collaboration" />
+            <h3>Collaboration</h3>
+            <p>We work together with trust, transparency, and shared goals.</p>
+        </div>
+
+        <div class="value-card-new">
+            <img src="image/responsive and agile.webp" alt="Agile" />
+            <h3>Agility</h3>
+            <p>We respond quickly to challenges and adapt to modern needs.</p>
+        </div>
+
+        <div class="value-card-new">
+            <img src="image/growth and excellence.webp" alt="Growth" />
+            <h3>Excellence</h3>
+            <p>We deliver high-quality outcomes through constant improvement.</p>
+        </div>
+
+        <div class="value-card-new">
+            <img src="image/curiosity and innovation.webp" alt="Innovation" />
+            <h3>Innovation</h3>
+            <p>We explore new possibilities and bring ideas to life.</p>
+        </div>
+
+        <div class="value-card-new">
+            <img src="image/growth and excellence.webp" alt="Commitment" />
+            <h3>Commitment</h3>
+            <p>We are passionate about achieving results that matter.</p>
+        </div>
+
+        <div class="value-card-new">
+            <img src="image/honesty and integrity.webp" alt="Integrity" />
+            <h3>Integrity</h3>
+            <p>We uphold honesty, ethics, and strong moral principles.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="page about-block bg-light">
+    <div class="section-head section-head--green"><h1 class="section-title">Board of Governors</h1></div>
+    <div class="governors-grid">
+        <div class="governor-card" onclick="openGovernorModal('The Undertaker', 'Chairman', 'image/chairman.webp', 'With over 25 years of experience in technology leadership, The Undertaker has been instrumental in shaping Stackly\'s strategic direction. His vision for digital transformation has guided the company through multiple successful ventures and partnerships. He holds an MBA from Harvard Business School and has previously served as CEO of several Fortune 500 companies.')">
+            <img src="image/chairman.webp" alt="Chairman"/>
+            <h3>The Undertaker</h3>
+            <p>Chairman</p>
+        </div>
+        <div class="governor-card" onclick="openGovernorModal('The Rock', 'Managing Director', 'image/md.webp', 'The Rock brings extensive operational expertise to Stackly, with a proven track record of scaling technology businesses. With 20+ years in the industry, he has led multiple successful digital transformation initiatives. He holds a Master\'s degree in Computer Science from MIT and is passionate about building high-performance teams.')">
+            <img src="image/md.webp" alt="Managing Director"/>
+            <h3>The Rock</h3>
+            <p>Managing Director</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Leadership Team -->
+<section class="page about-block bg-soft">
+    <div class="section-head section-head--rose"><h1 class="section-title">Leadership Team</h1></div>
+    <div class="governors-grid">
+        <div class="governor-card" onclick="openLeaderModal('christopher nolan', 'Chief Executive Officer', 'assets/Leader1.jpg', 'Christopher Nolan leads Stackly\'s strategic vision and operational excellence. With over 15 years of experience in technology leadership, he has successfully guided multiple digital transformation initiatives. He specializes in enterprise software solutions and has a proven track record of building high-performing teams.')">
+            <img src="image/leader1.webp" alt="Leader"/>
+            <h3>christopher nolan</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+        <div class="governor-card" onclick="openLeaderModal('Elizabeth Olsen', 'Chief Executive Officer', 'assets/Leader2.jpg', 'Elizabeth Olsen brings extensive experience in digital innovation and strategic planning. She has led numerous successful technology implementations across various industries. Her expertise lies in creating scalable solutions that drive business growth and operational efficiency.')">
+            <img src="image/leader2.webp" alt="Leader"/>
+            <h3>Elizabeth Olsen</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+        <div class="governor-card" onclick="openLeaderModal('Hulk', 'Chief Executive Officer', 'assets/Leader3.jpg', 'Hulk is known for his exceptional leadership in technology innovation and team building. With a background in computer engineering and business management, he has successfully delivered complex digital solutions for enterprise clients globally.')">
+            <img src="image/leader3.webp" alt="Leader"/>
+            <h3>Hulk</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+        <div class="governor-card" onclick="openLeaderModal('Rose', 'Chief Executive Officer', 'assets/Leader4.jpg', 'Rose specializes in organizational development and strategic technology implementation. She has been instrumental in scaling Stackly\'s operations and establishing key partnerships. Her leadership has driven significant growth in client satisfaction and retention.')">
+            <img src="image/leader4.webp" alt="Leader"/>
+            <h3>Rose</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+        <div class="governor-card" onclick="openLeaderModal('Miguel Santos', 'Chief Executive Officer', 'assets/Leader5.jpg', 'Miguel Santos brings a unique blend of technical expertise and business acumen. He has successfully led multiple digital transformation projects across various sectors, with a focus on creating innovative solutions that deliver measurable business value.')">
+            <img src="image/leader5.webp" alt="Leader"/>
+            <h3>Miguel Santos</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+        <div class="governor-card" onclick="openLeaderModal('Chen Wei', 'Chief Executive Officer', 'assets/Leader6.jpg', 'Chen Wei is a visionary leader with extensive experience in emerging technologies and digital strategy. He has been pivotal in developing Stackly\'s innovation roadmap and establishing the company as a thought leader in the digital transformation space.')">
+            <img src="image/leader6.webp" alt="Leader"/>
+            <h3>Chen Wei</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+    </div>
+</section>
+
+<!-- Governor Modal -->
+<div id="governorModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeGovernorModal()">&times;</span>
+        <div id="governorModalBody"></div>
+    </div>
+</div>
+
+<!-- Leader Modal -->
+<div id="leaderModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLeaderModal()">&times;</span>
+        <div id="leaderModalBody"></div>
+    </div>
+</div>
+
+<script>
+    // Set active menu item based on current page
+    const currentPage = window.location.pathname.split("/").pop();
+    const menuLinks = document.querySelectorAll(".nav-link-modern");
+
+    menuLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === currentPage) {
+            link.classList.add("active");
+        }
+    });
+
+    // Modern Navigation Functionality
+    function initModernNavigation() {
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenuModern');
+        const dropdownItems = document.querySelectorAll('.has-dropdown');
+        
+        // Mobile menu toggle
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                mobileMenuToggle.classList.toggle('active');
+                document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+            });
+        }
+        
+        // Mobile dropdown functionality
+        dropdownItems.forEach(item => {
+            const link = item.querySelector('.nav-link-modern');
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    item.classList.toggle('active');
+                }
+            });
+        });
+        
+        // Close mobile menu when clicking on dropdown links
+        const dropdownLinks = document.querySelectorAll('.dropdown-link-modern');
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('active');
+                    mobileMenuToggle.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Close mobile menu when clicking regular nav links
+        const navLinks = document.querySelectorAll('.nav-link-modern:not(.has-dropdown .nav-link-modern)');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('active');
+                    mobileMenuToggle.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Close mobile menu on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                mobileMenuToggle.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                dropdownItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+    }
+
+    // Initialize modern navigation
+    initModernNavigation();
+
+    // Page down button scroll
+    const pageDownBtn = document.getElementById('pageDown');
+    if (pageDownBtn) {
+        pageDownBtn.addEventListener('click', () => {
+            document.getElementById('who-we-are').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+</script>
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <!-- BRAND / ADDRESS -->
+        <div class="footer-section brand">
+    <img src="image/logo-removebg-preview.webp" class="footer-logo-img" alt="Stackly Logo">
+            <p>Next-Gen Digital Solutions for modern businesses.</p>
+            
+            <p>
+                Address: MMR Complex, Tech City, Tamil Nadu<br>
+                Phone: +1 8855785460<br>
+                Email: stackly.@info.com
+            </p>
+        </div>
+
+        <!-- ABOUT COMPANY -->
+        <div class="footer-section about">
+            <h3>About Company</h3>
+            <p>We deliver trusted digital solutions for businesses worldwide.</p>
+
+            <a class="footer-btn" href="about.html">More Info</a>
+            <a class="footer-btn" href="contact.html">Contact Us</a>
+        </div>
+
+        <!-- HELP LINKS -->
+        <div class="footer-section links">
+          <h3>Help Us</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Service</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="footer-section newsletter">
+            <h3>Newsletter</h3>
+
+            <div class="social-icons">
+                <a href="404.html"><img src="image/fb.webp"></a>
+                <a href="404.html"><img src="image/insta.webp"></a>
+                <a href="404.html"><img src="image/link.webp"></a>
+            </div>
+
+        </div>
+        <div class="footer-section map">
+            <h3>Company Map</h3>
+            <a class="footer-btn" href="https://maps.app.goo.gl/57EEYbyjFccMyF468" target="_blank" rel="noopener">Open Map</a>
+        </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
